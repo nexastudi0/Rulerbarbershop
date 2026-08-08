@@ -1,0 +1,24 @@
+RULER BARBERSHOP — VERSÃO SUPABASE
+
+Esta versão está configurada para o projeto Supabase:
+iexeakdqnlnkcfirvwxk
+
+O que foi alterado:
+- Agendamentos feitos por terceiros são enviados ao Supabase.
+- Horários ocupados são consultados pela função horarios_ocupados.
+- O painel administrativo lê a tabela agendamentos online.
+- Login administrativo usa Supabase Authentication.
+- Administrador pode alterar status e excluir agendamentos.
+- O banco impede dois agendamentos ativos no mesmo dia/horário.
+
+IMPORTANTE:
+- Publique todos os arquivos deste pacote no GitHub Pages.
+- Não remova supabase-config.js nem supabase-sync.js.
+- A chave presente em supabase-config.js é Publishable Key, própria para frontend.
+- Nunca coloque service_role, secret key ou senha do banco nos arquivos do site.
+
+LOGIN ADMINISTRATIVO:
+Use o e-mail cadastrado em Supabase > Authentication > Users e a senha definida lá.
+
+CANCELAMENTO PELO CLIENTE:
+Por segurança, clientes públicos não possuem permissão direta para alterar registros do banco. O botão de cancelamento abre o WhatsApp da barbearia.

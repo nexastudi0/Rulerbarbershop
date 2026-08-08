@@ -1,0 +1,51 @@
+RULER BARBERSHOP — ATIVAR AGENDAMENTOS ENTRE CELULAR E COMPUTADOR
+==================================================================
+
+O site já está preparado para sincronizar os agendamentos usando o Firebase Realtime Database.
+Você só precisa criar o banco e colocar a URL dele no arquivo firebase-config.js.
+
+PASSO A PASSO
+
+1. Entre em https://console.firebase.google.com/
+2. Clique em "Criar um projeto".
+3. Dê um nome, por exemplo: ruler-barbershop.
+4. Dentro do projeto, abra "Build" > "Realtime Database".
+5. Clique em "Create Database" / "Criar banco de dados".
+6. Escolha uma região e crie o banco.
+7. Abra a aba "Rules" e, PARA TESTE, use:
+
+{
+  "rules": {
+    "ruler_appointments": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}
+
+8. Publique as regras.
+9. Copie a URL do Realtime Database. Ela será parecida com:
+   https://ruler-barbershop-default-rtdb.firebaseio.com
+
+10. Abra o arquivo firebase-config.js e altere:
+
+   databaseURL: ""
+
+   para:
+
+   databaseURL: "https://SEU-PROJETO-default-rtdb.firebaseio.com"
+
+11. Salve o arquivo e envie novamente todos os arquivos para o GitHub Pages.
+
+TESTE
+
+- Abra o site no celular e faça um agendamento.
+- Abra a Área Administrativa no computador.
+- Em até alguns segundos o agendamento aparecerá em Agendamentos.
+- Cancelamentos e alterações feitos pela administração também sincronizam.
+
+ATENÇÃO SOBRE SEGURANÇA
+
+As regras acima são adequadas somente para colocar o sistema para funcionar e testar.
+Como o site é estático, o ideal depois é proteger o banco com Firebase Authentication e regras de acesso.
+Não coloque senhas administrativas ou dados secretos no firebase-config.js.

@@ -1,0 +1,15 @@
+const CONTACTED_KEY="ruler_retention_contacted";
+const grid=document.getElementById("inactiveClientsGrid"),empty=document.getElementById("inactiveEmpty"),count=document.getElementById("inactiveCount"),search=document.getElementById("inactiveSearch"),range=document.getElementById("inactiveRange");
+const contacted=()=>JSON.parse(localStorage.getItem(CONTACTED_KEY)||"{}");const saveContacted=v=>localStorage.setItem(CONTACTED_KEY,JSON.stringify(v));
+function fmt(d){return d.toLocaleDateString("pt-BR");}
+function whatsappMessage(c){return encodeURIComponent(`Olá, ${c.name}! Tudo bem? 😊 Sentimos sua falta aqui na Ruler Barbershop. Já faz um tempinho desde o seu último atendimento. Gostaria de agendar um novo horário?`);}
+function renderRetention(){
+ const all=retentionCandidates().sort((a,b)=>b.days-a.days),min=Number(range.value||30),term=search.value.trim().toLowerCase(),contacts=contacted();
+ const items=all.filter(c=>c.days>=min&&(`${c.name||""} ${c.phone||""} ${c.email||""}`).toLowerCase().includes(term));
+ count.textContent=all.length;document.getElementById("range30").textContent=all.filter(c=>c.days>=30&&c.days<45).length;document.getElementById("range45").textContent=all.filter(c=>c.days>=45&&c.days<60).length;document.getElementById("range60").textContent=all.filter(c=>c.days>=60).length;
+ grid.innerHTML="";empty.style.display=items.length?"none":"block";
+ items.forEach(c=>{const state=contacts[c.key],urgent=c.days>=60;const el=document.createElement("article");el.className=`inactive-client-card ${urgent?"urgent":""} ${state?"contacted":""}`;el.innerHTML=`<div class="inactive-card-top"><div><span class="absence-days">${c.days} dias sem voltar</span><h3>${escapeHtml(c.name||"Cliente")}</h3><p>${escapeHtml(c.phone||"Sem telefone")}</p></div><span class="retention-dot"></span></div><div class="last-visit"><span>Último atendimento</span><strong>${fmt(c.lastDate)}</strong>${c.lastService?`<small>${escapeHtml(c.lastService)}</small>`:""}</div>${state?`<div class="contacted-info">✓ Contatado em ${new Date(state).toLocaleDateString("pt-BR")}</div>`:""}<div class="retention-actions">${c.phone?`<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/55${digits(c.phone)}?text=${whatsappMessage(c)}">Chamar no WhatsApp</a>`:""}<button class="btn btn-dark" data-contact="${escapeHtml(c.key)}">${state?"Remover marcação":"Marcar como contatado"}</button></div>`;grid.appendChild(el);});
+ updateRetentionBadges();
+}
+grid.addEventListener("click",e=>{const b=e.target.closest("[data-contact]");if(!b)return;const data=contacted(),key=b.dataset.contact;if(data[key])delete data[key];else data[key]=new Date().toISOString();saveContacted(data);renderRetention();});
+search.addEventListener("input",renderRetention);range.addEventListener("change",renderRetention);renderRetention();

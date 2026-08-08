@@ -1,0 +1,76 @@
+RULER BARBERSHOP — SITE DEMONSTRATIVO
+
+COMO ABRIR
+1. Extraia o arquivo ZIP.
+2. Abra o arquivo "index.html" no navegador.
+3. Para acessar a área de clientes, clique em "Entrar".
+4. Na primeira utilização, escolha "Cadastrar" e crie seu login.
+5. Após entrar, você poderá cadastrar, editar, pesquisar e excluir clientes.
+
+IMPORTANTE
+- Este projeto usa HTML, CSS e JavaScript.
+- Os usuários, senhas e clientes são salvos no localStorage do navegador.
+- Os dados ficam apenas naquele navegador e computador.
+- Limpar os dados do navegador apaga as informações.
+- Este modelo é adequado para demonstração e uso local simples.
+- Para publicar com segurança, acessar em vários dispositivos e proteger senhas,
+  é necessário usar banco de dados e servidor, como Firebase, Supabase, PHP/MySQL
+  ou Node.js.
+
+CONTATO CONFIGURADO
+WhatsApp: (47) 9 9679-3992
+
+
+NOVA ÁREA DO CLIENTE
+- O cliente entra pelo botão "Área do cliente".
+- Pode criar uma conta com nome, WhatsApp, e-mail e senha.
+- Depois escolhe serviço, data e horário.
+- Horários já reservados ficam bloqueados.
+- Domingo não permite agendamento.
+- O cliente pode consultar e cancelar seus próprios horários.
+- A administração visualiza os agendamentos no painel administrativo.
+
+ATENÇÃO
+Como esta versão usa localStorage, cliente e administração precisam usar o mesmo
+navegador e dispositivo para visualizar os mesmos dados. Para funcionamento real
+pela internet em vários celulares, é necessário conectar a um banco de dados online.
+
+
+ACESSO RESTRITO ATUALIZADO
+- A administração não aparece mais no site público.
+- Não existe cadastro público de administradores.
+- Somente administradores podem criar funcionários.
+- Funcionários não enxergam a área de gestão da equipe.
+
+LOGIN ADMINISTRATIVO INICIAL
+Página: login.html
+E-mail: admin@ruler.com
+Senha: Ruler@2026
+
+Atenção: esta versão usa localStorage e serve como demonstração. Para segurança real, use banco de dados e autenticação no servidor.
+
+
+PAINEL ADMINISTRATIVO SEPARADO POR PÁGINAS
+- painel.html: menu inicial da administração
+- agendamentos.html: agenda dos clientes
+- clientes.html: cadastro e lista de clientes
+- funcionarios.html: cadastro e controle de funcionários (somente administradores)
+
+ALERTAS DE ATRASO E PRESENÇA
+- Após 10 minutos do horário, um agendamento confirmado aparece em vermelho como "Atrasado".
+- O painel atualiza automaticamente a cada minuto.
+- O botão "Ativar notificações" permite receber um aviso do navegador enquanto a página da agenda estiver aberta.
+- A administração pode marcar: Cliente chegou, Concluir, Não veio, Cancelar ou Excluir.
+- "Não veio" fica registrado como "Não compareceu".
+
+OBSERVAÇÃO SOBRE NOTIFICAÇÕES
+Por ser um site estático, a notificação funciona com a página da agenda aberta no navegador. Para enviar avisos mesmo com o site fechado, será necessário usar servidor, banco de dados e notificações push.
+
+
+CLIENTES SEM RETORNO
+- Nova aba Clientes ausentes no painel.
+- Mostra clientes sem atendimento concluído há 30 dias ou mais.
+- Clientes com agendamento futuro não aparecem na lista.
+- Filtros de 30, 45 e 60 dias.
+- Botão abre o WhatsApp com mensagem pronta.
+- É possível marcar quem já foi contatado.

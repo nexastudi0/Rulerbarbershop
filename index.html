@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ruler Barbershop — cortes, barba e atendimento profissional.">
+  <title>Ruler Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#inicio" class="brand">
+      <img src="logo-ruler.jpg" alt="Logo Ruler Barbershop">
+      <span>Ruler Barbershop</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+    <nav id="mainNav">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#contato">Contato</a>
+      <a class="client-login-link" href="cliente-login.html">Área do cliente</a>
+      <a class="client-login-link" href="login.html">Área administrativa</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-overlay"></div>
+      <div class="hero-content container">
+        <span class="eyebrow">Estilo, cuidado e personalidade</span>
+        <h1>Mais que um corte.<br><strong>Uma experiência.</strong></h1>
+        <p>Atendimento profissional, cortes modernos e barba alinhada para você sair na sua melhor versão.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="cliente-login.html">Agendar horário online</a>
+          <a class="btn btn-dark" href="#trabalhos">Ver trabalhos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="servicos">
+      <div class="section-heading">
+        <span class="eyebrow">Nossos serviços</span>
+        <h2>Escolha o cuidado ideal</h2>
+      </div>
+      <div class="cards service-grid">
+        <article class="card">
+          <div class="service-icon">✂</div>
+          <h3>Corte degradê</h3>
+          <p>Acabamento moderno, transição limpa e definição profissional.</p>
+          <div class="service-meta"><span>45 min</span><strong>R$ 50,00</strong></div>
+        </article>
+        <article class="card">
+          <div class="service-icon">♛</div>
+          <h3>Corte social</h3>
+          <p>Corte clássico, alinhado e elegante para qualquer ocasião.</p>
+          <div class="service-meta"><span>30 min</span><strong>R$ 35,00</strong></div>
+        </article>
+        <article class="card">
+          <div class="service-icon">◆</div>
+          <h3>Barba</h3>
+          <p>Contorno, alinhamento e acabamento para valorizar seu estilo.</p>
+          <div class="service-meta"><span>30 min</span><strong>R$ 15,00</strong></div>
+        </article>
+        <article class="card">
+          <div class="service-icon">★</div>
+          <h3>Cabelo + barba</h3>
+          <p>Pacote completo para renovar o visual em um único atendimento.</p>
+          <div class="service-meta"><span>60 min</span><strong>R$ 65,00</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section works-section" id="trabalhos">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Portfólio</span>
+          <h2>Alguns dos nossos trabalhos</h2>
+          <p>Confira cortes, degradês, freestyle e momentos de atendimento realizados na Ruler Barbershop.</p>
+        </div>
+
+        <div class="filter-buttons" role="group" aria-label="Filtros de trabalhos">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="degrade">Degradê</button>
+          <button class="filter-btn" data-filter="freestyle">Freestyle</button>
+          <button class="filter-btn" data-filter="infantil">Infantil</button>
+          <button class="filter-btn" data-filter="bastidores">Bastidores</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <article class="work-card" data-category="bastidores">
+            <img class="work-image" src="assets/portfolio/barbeiro.png" alt="Barbeiro da Ruler Barbershop com tesoura durante atendimento" loading="lazy">
+            <div><h3>Precisão em cada detalhe</h3><p>Técnica, cuidado e acabamento profissional.</p></div>
+          </article>
+          <article class="work-card" data-category="degrade">
+            <img class="work-image" src="assets/portfolio/corte-do-jaca.png" alt="Corte com degradê baixo e acabamento marcado" loading="lazy">
+            <div><h3>Corte do Jaca</h3><p>Degradê limpo com acabamento moderno.</p></div>
+          </article>
+          <article class="work-card" data-category="infantil">
+            <img class="work-image" src="assets/portfolio/crianca.png" alt="Atendimento de corte de cabelo infantil na barbearia" loading="lazy">
+            <div><h3>Atendimento infantil</h3><p>Cuidado e paciência para os pequenos.</p></div>
+          </article>
+          <article class="work-card" data-category="degrade">
+            <img class="work-image" src="assets/portfolio/degrade-aparente.png" alt="Corte masculino com degradê bem aparente" loading="lazy">
+            <div><h3>Degradê aparente</h3><p>Contraste definido e transição bem marcada.</p></div>
+          </article>
+          <article class="work-card" data-category="degrade">
+            <img class="work-image" src="assets/portfolio/degrade-comum.png" alt="Corte masculino com degradê clássico" loading="lazy">
+            <div><h3>Degradê clássico</h3><p>Visual limpo, alinhado e versátil.</p></div>
+          </article>
+          <article class="work-card" data-category="freestyle">
+            <img class="work-image" src="assets/portfolio/degrade-v-freestyle.png" alt="Degradê em V com desenho freestyle na nuca" loading="lazy">
+            <div><h3>Degradê em V + Freestyle</h3><p>Formato em V com desenho exclusivo.</p></div>
+          </article>
+          <article class="work-card" data-category="freestyle">
+            <img class="work-image" src="assets/portfolio/degrade-v.png" alt="Corte com degradê em V e desenho lateral" loading="lazy">
+            <div><h3>Degradê em V</h3><p>Acabamento geométrico e personalidade.</p></div>
+          </article>
+          <article class="work-card" data-category="freestyle">
+            <img class="work-image" src="assets/portfolio/freestyle-desenhado.png" alt="Corte masculino com desenho freestyle detalhado" loading="lazy">
+            <div><h3>Freestyle desenhado</h3><p>Arte no corte com traços personalizados.</p></div>
+          </article>
+          <article class="work-card" data-category="freestyle">
+            <img class="work-image" src="assets/portfolio/freestyle-mosaico.png" alt="Corte masculino com freestyle em padrão mosaico" loading="lazy">
+            <div><h3>Freestyle mosaico</h3><p>Desenho marcante com linhas bem definidas.</p></div>
+          </article>
+          <article class="work-card" data-category="freestyle">
+            <img class="work-image" src="assets/portfolio/freestyle-simples.png" alt="Corte masculino com freestyle simples lateral" loading="lazy">
+            <div><h3>Freestyle simples</h3><p>Detalhe discreto que transforma o visual.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container contact-section" id="contato">
+      <div class="contact-card">
+        <div>
+          <span class="eyebrow">Agende agora</span>
+          <h2>Seu próximo corte começa aqui</h2>
+          <p>Fale diretamente pelo WhatsApp para consultar os horários disponíveis.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-gold" href="cliente-login.html">Entrar e agendar online</a>
+          <a class="btn btn-dark" href="https://wa.me/5547996793992?text=Olá!%20Gostaria%20de%20agendar%20um%20horário%20na%20Ruler%20Barbershop." target="_blank" rel="noopener">WhatsApp: (47) 9 9679-3992</a>
+          <a class="btn btn-outline" href="tel:+5547996793992">Ligar agora</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="logo-ruler.jpg" alt="Ruler Barbershop">
+        <p>Mais que uma barbearia, um estilo de vida.</p>
+      </div>
+      <div>
+        <h3>Links</h3>
+        <a href="#servicos">Serviços</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <a href="https://wa.me/5547996793992" target="_blank" rel="noopener">(47) 9 9679-3992</a>
+        
+      </div>
+    </div>
+    <div class="copyright">© 2026 Ruler Barbershop. Todos os direitos reservados.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

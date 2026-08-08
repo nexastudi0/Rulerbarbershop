@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><title>Clientes sem retorno | Ruler Barbershop</title></head>
+<body class="dashboard-page"><aside class="sidebar">
+<a href="index.html" class="sidebar-brand"><img src="logo-ruler.jpg" alt="Ruler Barbershop"><span>Ruler</span></a>
+<nav><a href="painel.html" data-admin-nav="inicio">Visão geral</a>
+<a href="agendamentos.html" data-admin-nav="agenda">Agendamentos</a>
+<a href="clientes.html" data-admin-nav="clientes">Cadastro de clientes</a>
+<a class="active" href="notificacoes.html" data-admin-nav="notificacoes">Clientes ausentes <span class="nav-badge" id="inactiveNavBadge">0</span></a>
+<a href="funcionarios.html" data-admin-nav="func">Funcionários</a><a href="index.html">Ver site</a></nav>
+<button class="btn btn-outline full" id="logoutBtn">Sair</button></aside>
+<main class="dashboard"><header class="dashboard-header"><div><span class="eyebrow">Relacionamento</span><h1>Clientes que não estão voltando</h1><p class="muted-text">Clientes sem atendimento concluído há mais de 30 dias e sem agendamento futuro.</p></div><div class="stat alert-stat"><span>Precisam de contato</span><strong id="inactiveCount">0</strong></div></header>
+<section class="retention-summary-grid"><article class="mini-stat"><span>30–44 dias</span><strong id="range30">0</strong></article><article class="mini-stat"><span>45–59 dias</span><strong id="range45">0</strong></article><article class="mini-stat urgent"><span>60 dias ou mais</span><strong id="range60">0</strong></article></section>
+<section class="dashboard-card"><div class="clients-toolbar"><div><span class="eyebrow">Lembretes</span><h2>Lista para entrar em contato</h2></div><div class="retention-controls"><input type="search" id="inactiveSearch" placeholder="Pesquisar cliente"><select id="inactiveRange"><option value="30">Mais de 30 dias</option><option value="45">Mais de 45 dias</option><option value="60">Mais de 60 dias</option></select></div></div>
+<div class="retention-help">💡 Ao clicar em <strong>Chamar no WhatsApp</strong>, uma mensagem pronta será aberta. Depois marque como contatado.</div>
+<div id="inactiveClientsGrid" class="inactive-clients-grid"></div><div id="inactiveEmpty" class="empty-state">Nenhum cliente nessa condição.</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-sync.js"></script>
+<script src="admin-common.js"></script><script src="retencao-badge.js"></script><script src="admin-retencao.js"></script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><head>  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><title>Clientes | Ruler Barbershop</title></head>
+<body class="dashboard-page"><aside class="sidebar">
+    <a href="index.html" class="sidebar-brand"><img src="logo-ruler.jpg" alt="Ruler Barbershop"><span>Ruler</span></a>
+    <nav><a class="" href="painel.html" data-admin-nav="inicio">Visão geral</a>
+<a class="" href="agendamentos.html" data-admin-nav="agenda">Agendamentos</a>
+<a class="active" href="clientes.html" data-admin-nav="clientes">Cadastro de clientes</a>
+<a class="" href="notificacoes.html" data-admin-nav="notificacoes">Clientes ausentes <span class="nav-badge" id="inactiveNavBadge">0</span></a>
+<a class="" href="funcionarios.html" data-admin-nav="func">Funcionários</a><a href="index.html">Ver site</a></nav>
+    <button class="btn btn-outline full" id="logoutBtn">Sair</button>
+  </aside><main class="dashboard"><header class="dashboard-header"><div><span class="eyebrow">Banco de clientes</span><h1>Cadastro de clientes</h1></div><div class="stat"><span>Clientes salvos</span><strong id="clientCount">0</strong></div></header>
+<section class="dashboard-card"><div class="section-heading compact"><span class="eyebrow">Cadastro</span><h2 id="clientFormTitle">Adicionar cliente</h2></div><form id="clientForm" class="client-form"><input type="hidden" id="clientId"><label>Nome completo<input type="text" id="clientName" required placeholder="Nome do cliente"></label><label>WhatsApp<input type="tel" id="clientPhone" required placeholder="(47) 9 9999-9999"></label><label>E-mail<input type="email" id="clientEmail" placeholder="cliente@email.com"></label><label>Último serviço<select id="clientService"><option>Corte degradê</option><option>Corte social</option><option>Barba</option><option>Cabelo + barba</option><option>Outro</option></select></label><label>Último atendimento<input type="date" id="clientDate"></label><label class="wide">Observações<textarea id="clientNotes" rows="3" placeholder="Preferências e detalhes do corte..."></textarea></label><div class="form-actions wide"><button class="btn btn-gold" type="submit">Salvar cliente</button><button class="btn btn-dark hidden" type="button" id="cancelEdit">Cancelar edição</button></div></form><div id="clientMessage" class="message"></div></section>
+<section class="dashboard-card"><div class="clients-toolbar"><div><span class="eyebrow">Lista</span><h2>Clientes cadastrados</h2></div><input type="search" id="clientSearch" placeholder="Pesquisar por nome ou telefone"></div><div class="table-wrapper"><table><thead><tr><th>Cliente</th><th>Contato</th><th>Serviço</th><th>Último atendimento</th><th>Ações</th></tr></thead><tbody id="clientTableBody"></tbody></table><div id="emptyState" class="empty-state">Nenhum cliente cadastrado.</div></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-sync.js"></script>
+<script src="admin-common.js"></script>
+<script src="retencao-badge.js"></script>
+<script src="admin-clientes.js"></script></body></html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Agendamentos | Ruler Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="client-dashboard-page">
+  <header class="client-topbar">
+    <a class="brand" href="index.html">
+      <img src="logo-ruler.jpg" alt="Ruler Barbershop">
+      <span>Ruler Barbershop</span>
+    </a>
+    <div class="client-topbar-actions">
+      <span>Olá, <strong id="clientUserName">Cliente</strong></span>
+      <button class="btn btn-outline" id="clientLogoutBtn">Sair</button>
+    </div>
+  </header>
+
+  <main class="client-dashboard container">
+    <section class="client-welcome">
+      <div>
+        <span class="eyebrow">Agendamento online</span>
+        <h1>Marque seu horário</h1>
+        <p>Escolha o serviço, a data e um dos horários disponíveis.</p>
+      </div>
+      <a class="btn btn-dark" href="https://wa.me/5547996793992" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </section>
+
+    <section class="booking-layout">
+      <div class="booking-card">
+        <div class="booking-steps">
+          <div class="booking-step active"><span>1</span> Serviço</div>
+          <div class="booking-step"><span>2</span> Data</div>
+          <div class="booking-step"><span>3</span> Horário</div>
+          <div class="booking-step"><span>4</span> Confirmar</div>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="booking-section">
+            <span class="eyebrow">1. Serviço</span>
+            <div class="service-choice-grid">
+              <label class="service-choice">
+                <input type="radio" name="bookingService" value="Corte degradê" data-price="50" data-duration="45" required>
+                <span><strong>Corte degradê</strong><small>45 min • R$ 50,00</small></span>
+              </label>
+              <label class="service-choice">
+                <input type="radio" name="bookingService" value="Corte social" data-price="35" data-duration="30">
+                <span><strong>Corte social</strong><small>30 min • R$ 35,00</small></span>
+              </label>
+              <label class="service-choice">
+                <input type="radio" name="bookingService" value="Barba" data-price="15" data-duration="30">
+                <span><strong>Barba</strong><small>30 min • R$ 15,00</small></span>
+              </label>
+              <label class="service-choice">
+                <input type="radio" name="bookingService" value="Cabelo + barba" data-price="65" data-duration="60">
+                <span><strong>Cabelo + barba</strong><small>60 min • R$ 65,00</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="booking-section">
+            <span class="eyebrow">2. Escolha a data</span>
+            <div class="pretty-calendar" id="prettyCalendar">
+              <div class="calendar-header">
+                <button type="button" class="calendar-nav" id="calendarPrev" aria-label="Mês anterior">‹</button>
+                <div>
+                  <strong id="calendarMonthLabel">Mês</strong>
+                  <small>Selecione um dia disponível</small>
+                </div>
+                <button type="button" class="calendar-nav" id="calendarNext" aria-label="Próximo mês">›</button>
+              </div>
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+              </div>
+              <div class="calendar-days" id="calendarDays"></div>
+              <div class="calendar-footer">
+                <span><i class="calendar-dot available"></i> Disponível</span>
+                <span><i class="calendar-dot selected"></i> Selecionado</span>
+                <span><i class="calendar-dot closed"></i> Fechado</span>
+              </div>
+            </div>
+            <input type="hidden" id="bookingDate" required>
+          </div>
+
+          <div class="booking-section">
+            <span class="eyebrow">3. Horários disponíveis</span>
+            <div id="timeSlots" class="time-slots">
+              <p class="slot-hint">Selecione uma data para ver os horários.</p>
+            </div>
+            <input type="hidden" id="bookingTime" required>
+          </div>
+
+          <div class="booking-section">
+            <label>Observação opcional
+              <textarea id="bookingNotes" rows="3" placeholder="Ex.: prefiro degradê baixo, máquina 1 nas laterais..."></textarea>
+            </label>
+          </div>
+
+          <div class="booking-summary" id="bookingSummary">
+            <h3>Resumo</h3>
+            <p>Selecione serviço, data e horário.</p>
+          </div>
+
+          <button class="btn btn-gold full" type="submit">Confirmar agendamento</button>
+          <div id="bookingMessage" class="message" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <aside class="my-bookings-card">
+        <span class="eyebrow">Minha conta</span>
+        <h2>Meus horários</h2>
+        <div id="myBookingsList" class="my-bookings-list"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-sync.js"></script>
+<script src="cliente-painel.js"></script>
+</body>
+</html>

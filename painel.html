@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head>  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><title>Painel | Ruler Barbershop</title></head>
+<body class="dashboard-page"><aside class="sidebar">
+    <a href="index.html" class="sidebar-brand"><img src="logo-ruler.jpg" alt="Ruler Barbershop"><span>Ruler</span></a>
+    <nav><a class="active" href="painel.html" data-admin-nav="inicio">Visão geral</a>
+<a class="" href="agendamentos.html" data-admin-nav="agenda">Agendamentos</a>
+<a class="" href="clientes.html" data-admin-nav="clientes">Cadastro de clientes</a>
+<a class="" href="notificacoes.html" data-admin-nav="notificacoes">Clientes ausentes <span class="nav-badge" id="inactiveNavBadge">0</span></a>
+<a class="" href="funcionarios.html" data-admin-nav="func">Funcionários</a><a href="index.html">Ver site</a></nav>
+    <button class="btn btn-outline full" id="logoutBtn">Sair</button>
+  </aside><main class="dashboard"><header class="dashboard-header"><div><span class="eyebrow">Área administrativa</span><h1>Olá, <span id="userName">Administrador</span></h1><p class="muted-text">Escolha uma área para gerenciar.</p></div></header>
+<section class="admin-menu-grid">
+<a class="admin-menu-card" href="agendamentos.html"><span class="admin-menu-icon">◷</span><h2>Agendamentos</h2><p>Visualize horários, filtre por data, cancele ou exclua reservas.</p><strong>Abrir agenda →</strong></a>
+<a class="admin-menu-card" href="clientes.html"><span class="admin-menu-icon">♟</span><h2>Cadastro de clientes</h2><p>Cadastre, edite, pesquise e remova clientes da barbearia.</p><strong>Gerenciar clientes →</strong></a>
+<a class="admin-menu-card admin-only-card" href="funcionarios.html"><span class="admin-menu-icon">♛</span><h2>Funcionários</h2><p>Crie acessos para funcionários e administradores autorizados.</p><strong>Gerenciar equipe →</strong></a>
+
+<a class="admin-menu-card retention-card" href="notificacoes.html"><span class="admin-menu-icon">🔔</span><h2>Clientes sem retorno</h2><p>Veja quem não visita a barbearia há mais de 30 dias e entre em contato.</p><strong>Ver notificações → <span class="card-badge" id="inactiveCardBadge">0</span></strong></a>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-sync.js"></script>
+<script src="admin-common.js"></script>
+<script src="retencao-badge.js"></script>
+</body></html>

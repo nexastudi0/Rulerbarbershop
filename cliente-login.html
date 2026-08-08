@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Cliente | Ruler Barbershop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page client-auth-page">
+  <a href="index.html" class="back-link">← Voltar ao site</a>
+
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <img class="auth-logo" src="logo-ruler.jpg" alt="Ruler Barbershop">
+      <span class="auth-badge">Área do cliente</span>
+      <h1 id="clientAuthTitle">Entre para agendar</h1>
+      <p id="clientAuthSubtitle">Acesse sua conta e escolha seu serviço, dia e horário.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-client-mode="login">Entrar</button>
+        <button class="auth-tab" data-client-mode="register">Criar conta</button>
+      </div>
+
+      <form id="clientLoginForm" class="auth-form">
+        <label>E-mail
+          <input type="email" id="clientLoginEmail" required placeholder="Digite seu e-mail">
+        </label>
+        <label>Senha
+          <input type="password" id="clientLoginPassword" required minlength="4" placeholder="Digite sua senha">
+        </label>
+        <label class="remember">
+          <input type="checkbox" id="clientRemember"> Manter conectado neste dispositivo
+        </label>
+        <button class="btn btn-gold full" type="submit">Entrar e agendar</button>
+      </form>
+
+      <form id="clientRegisterForm" class="auth-form hidden">
+        <label>Nome completo
+          <input type="text" id="clientRegisterName" required placeholder="Seu nome completo">
+        </label>
+        <label>WhatsApp
+          <input type="tel" id="clientRegisterPhone" required placeholder="(47) 9 9999-9999">
+        </label>
+        <label>E-mail
+          <input type="email" id="clientRegisterEmail" required placeholder="Seu e-mail">
+        </label>
+        <label>Senha
+          <input type="password" id="clientRegisterPassword" required minlength="4" placeholder="Crie uma senha">
+        </label>
+        <label>Confirmar senha
+          <input type="password" id="clientRegisterConfirm" required minlength="4" placeholder="Repita sua senha">
+        </label>
+        <button class="btn btn-gold full" type="submit">Criar conta</button>
+      </form>
+
+      <div id="clientAuthMessage" class="message" aria-live="polite"></div>
+      <p class="security-note">Seus dados ficam salvos neste navegador nesta versão demonstrativa.</p>
+    </section>
+  </main>
+
+  <script src="cliente-login.js"></script>
+</body>
+</html>

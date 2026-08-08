@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="pt-BR"><head>  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><title>Agendamentos | Ruler Barbershop</title></head>
+<body class="dashboard-page"><aside class="sidebar">
+    <a href="index.html" class="sidebar-brand"><img src="logo-ruler.jpg" alt="Ruler Barbershop"><span>Ruler</span></a>
+    <nav><a class="" href="painel.html" data-admin-nav="inicio">Visão geral</a>
+<a class="active" href="agendamentos.html" data-admin-nav="agenda">Agendamentos</a>
+<a class="" href="clientes.html" data-admin-nav="clientes">Cadastro de clientes</a>
+<a class="" href="notificacoes.html" data-admin-nav="notificacoes">Clientes ausentes <span class="nav-badge" id="inactiveNavBadge">0</span></a>
+<a class="" href="funcionarios.html" data-admin-nav="func">Funcionários</a><a href="index.html">Ver site</a></nav>
+    <button class="btn btn-outline full" id="logoutBtn">Sair</button>
+  </aside><main class="dashboard"><header class="dashboard-header"><div><span class="eyebrow">Agenda online</span><h1>Agendamentos</h1><p class="muted-text">Horários marcados pelos clientes.</p></div><div class="dashboard-stats"><div class="stat"><span>Reservas encontradas</span><strong id="appointmentCount">0</strong></div><div class="stat stat-danger"><span>Clientes atrasados</span><strong id="lateAppointmentCount">0</strong></div></div></header>
+<section class="dashboard-card"><div class="clients-toolbar"><div><span class="eyebrow">Filtrar agenda</span><h2>Horários</h2></div><div class="toolbar-actions"><input type="date" id="appointmentFilterDate"><button class="btn btn-dark" id="clearAppointmentFilter">Limpar filtro</button><button class="btn btn-outline" id="enableNotifications">Ativar notificações</button></div></div><div class="table-wrapper"><table><thead><tr><th>Data e horário</th><th>Cliente</th><th>Serviço</th><th>Contato</th><th>Status</th><th>Ações</th></tr></thead><tbody id="appointmentTableBody"></tbody></table><div id="appointmentsEmpty" class="empty-state">Nenhum agendamento encontrado.</div></div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase-sync.js"></script>
+<script src="admin-common.js"></script>
+<script src="retencao-badge.js"></script>
+<script src="admin-agendamentos.js"></script></body></html>
